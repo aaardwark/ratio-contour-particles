@@ -1,0 +1,16 @@
+A system of n particles/points, specified by their coordinates. Any coordinate system can be used as long as it defines a distance.
+
+The idea is that each particle looks at the distances to its two nearest neighbours, and moves in a direction so as to keep the ratio of those two distances constant.
+If it starts off equidistant to its two nearest neighbours, it would move along the perpendicular bisector of the line segment connecting those neighbours to each other. (For ratios of distances other than 1:1, the constant-ratio contour will not be a straight line.)
+
+It is not clear which direction along such bisector it would choose to move in- perhaps the direction that would take it closer to the two neighbours? 
+This would appear to imply that a particle situated on the line connecting its two nearest neighbours will not move at all.
+
+However, must not forget that the neighbours also will be in motion, which means (a) a particle is not likely to get stuck, (b) discrete time steps are a bad idea, and (c) the identities of the nearest two neighbours may change.
+
+This situation is similar to the four bugs problem (more complex)
+In a 3-particle system, the neighbours are fixed - could be a pretty case to study.
+
+
+|r0 - r1||r - r2| = |r0 - r2||r - r1| where r0 is the point being considered, r1 and r2 are its neighbours, and r is a general position vector
+In euclidean geometry this equation describes a circle (apollonius) - generally, in higher dimensions, the most hyper hypersphere that can exist in the dimension

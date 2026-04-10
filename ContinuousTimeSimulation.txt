@@ -1,0 +1,19 @@
+I need an adaptive simulation technique! - 
+
+my problem is that when particle/s get very close to their target, they experience tremendous attractive force which, in the next timestep, shoots them far beyond on the other side, where they no longer experience significant attraction and so continue to travel outward at great speed. 
+
+In continuous time, they would have been pulled back into orbit by the same force before they got far from the target - rather like a comet around the back of the sun.
+The only way for me to achieve this is an unholy frame frequency - which is not sustainable for any length of time, due to the sheer memory and computing power required.
+
+The solution is to set some (arbitrary, risk-level) bound on the distance travellable in a single timestep, and dynamically calculate frame intervals based on each particle velocity so that I'm computing how much I need to and no more.
+
+This of course means that I will need a separate array to keep track of the time corresponding to each r/v, as array index is no longer sufficient to tell me that.
+It also means that different points will be 'out of sync' - I will have to use the temporally-nearest known position of the other particles as an approximator for their true position. 
+(This approximator is guaranteed to be within a small distance of the true - because i set a bound on the timestep jump.)
+
+I will also require to keep deciding which particle to update, based on who is lagging behind the most in time - for example p1 may jump by 0.1s if it's very slow, but p2 may be fast and jump by only 0.0001s - meaning I need to compute p2 100 times before computing p1 again.
+
+Actually, in an interconnected system, if one component changes significantly, all of them *will* have to be reevaluated. So they will end up being synchronous, removing one level of complexity.
+
+The flowchart for each step would then look like:
+Fetch last computed state -> Quantify how dynamic it is -> Decide timestep interval -> Compute state at that time -> [Repeat..]
